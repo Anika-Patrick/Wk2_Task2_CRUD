@@ -171,7 +171,7 @@
 
                 <div class="form-group">
                     <label for="name">Full Name</label>
-                    <input type="text" id="name" required>
+                    <input type="text" id="name" minlength="2" maxlength="60" required>
                 </div>
 
                 <div class="form-group">
@@ -179,19 +179,32 @@
                     <input type="email" id="email" required>
                 </div>
 
-                <div class="form-group">
-                    <label for="department">Department</label>
-                    <input type="text" id="department" required>
-                </div>
+                
+<div class="form-group">
+    <label for="department">Department</label>
+
+    <select id="department" required>
+        <option value="">Select Department</option>
+        <option value="Development">Development</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Human Resources">Human Resources</option>
+        <option value="Finance">Finance</option>
+        <option value="Sales">Sales</option>
+        <option value="Operations">Operations</option>
+        <option value="Design">Design</option>
+        <option value="IT Support">IT Support</option>
+    </select>
+</div>
+
 
                 <div class="form-group">
                     <label for="role">Job Role</label>
-                    <input type="text" id="role" required>
+                    <input type="text" id="role" minlength="2" maxlength="60" required>
                 </div>
 
                 <div class="form-group">
                     <label for="salary">Salary (₹)</label>
-                    <input type="number" id="salary" min="1" required>
+                    <input type="number" id="salary" min="1" step="1" required>
                 </div>
 
                 <div class="form-group">

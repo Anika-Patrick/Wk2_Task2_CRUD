@@ -407,7 +407,7 @@ tbody tr:hover {
     margin-bottom: 8px;
 }
 
-.form-group input {
+.form-group input, .form-group select {
     width: 100%;
     padding: 11px;
     border: 1px solid #D1D5DB;
