@@ -247,22 +247,29 @@ button {
 ------------------------------ */
 
 .table-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
     margin-bottom: 20px;
 }
 
-.table-controls input {
-    width: 100%;
-    max-width: 350px;
-    padding: 11px 14px;
-    border: 1px solid #D1D5DB;
-    border-radius: 7px;
-    outline: none;
+.table-controls input,
+.table-controls select {
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #ffffff;
+    color: #1f2937;
 }
 
-.table-controls input:focus,
-.form-group input:focus {
-    border-color: #2563EB;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+.table-controls input {
+    width: 380px;
+    max-width: 100%;
+}
+
+.table-controls select {
+    cursor: pointer;
 }
 
 

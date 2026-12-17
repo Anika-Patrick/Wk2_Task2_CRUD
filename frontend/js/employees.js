@@ -14,7 +14,7 @@ const cancelBtn = document.getElementById("cancelBtn");
 
 const modalTitle = document.getElementById("modalTitle");
 const searchInput = document.getElementById("searchInput");
-
+const sortSelect = document.getElementById("sortSelect");
 
 /* ------------------------------
    2. Store Employee Data
@@ -175,7 +175,7 @@ const loadEmployees = async () => {
 
         employees = await getEmployeesAPI();
 
-        displayEmployees(employees);
+        filterAndSortEmployees();
 
         updateStatistics();
 
@@ -395,35 +395,69 @@ employeeTableBody.addEventListener("click", async (event) => {
 });
 
 
+
 /* ------------------------------
-   13. Search Employees
+   13. Search and Sort Employees
 ------------------------------ */
 
-searchInput.addEventListener("input", () => {
+// Apply search and sorting together
+const filterAndSortEmployees = () => {
 
     const searchValue = searchInput.value.toLowerCase().trim();
 
-
-    const filteredEmployees = employees.filter((employee) => {
+    // Filter employees
+    let filteredEmployees = employees.filter((employee) => {
 
         return (
-
             employee.name.toLowerCase().includes(searchValue) ||
-
             employee.email.toLowerCase().includes(searchValue) ||
-
             employee.department.toLowerCase().includes(searchValue) ||
-
             employee.role.toLowerCase().includes(searchValue)
-
         );
 
     });
 
+    // Sort employees
+    const sortValue = sortSelect.value;
+
+    if (sortValue === "name") {
+
+        filteredEmployees.sort((a, b) =>
+            a.name.localeCompare(b.name)
+        );
+
+    } else if (sortValue === "salaryLow") {
+
+        filteredEmployees.sort((a, b) =>
+            Number(a.salary) - Number(b.salary)
+        );
+
+    } else if (sortValue === "salaryHigh") {
+
+        filteredEmployees.sort((a, b) =>
+            Number(b.salary) - Number(a.salary)
+        );
+
+    } else if (sortValue === "department") {
+
+        filteredEmployees.sort((a, b) =>
+            a.department.localeCompare(b.department)
+        );
+
+    }
 
     displayEmployees(filteredEmployees);
 
-});
+};
+
+
+// Search employees when typing
+searchInput.addEventListener("input", filterAndSortEmployees);
+
+
+// Sort employees when an option is selected
+sortSelect.addEventListener("change", filterAndSortEmployees);
+
 
 
 /* ------------------------------
