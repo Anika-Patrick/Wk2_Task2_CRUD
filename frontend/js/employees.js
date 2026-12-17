@@ -432,3 +432,23 @@ searchInput.addEventListener("input", () => {
 
 // Load employees when the page opens
 loadEmployees();
+
+/* ------------------------------
+   15. Sidebar Navigation
+------------------------------ */
+
+const navLinks = document.querySelectorAll(".nav-link");
+
+navLinks.forEach((link) => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.forEach((item) => {
+            item.classList.remove("active");
+        });
+
+        link.classList.add("active");
+
+    });
+
+});
