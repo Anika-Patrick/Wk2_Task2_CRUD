@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TeamTrack | Employee Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Main Dashboard Layout -->
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>TeamTrack</h2>
+                <p>Employee Management</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active">Dashboard</a>
+                <a href="#employees" class="nav-link">Employees</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Manage people.</p>
+                <p>Simplify work.</p>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="topbar">
+
+                <div>
+                    <p class="welcome-text">Welcome back!</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="profile-icon">A</div>
+                    <div>
+                        <h3>Admin</h3>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard Overview -->
+            <section class="overview">
+
+                <div class="section-heading">
+                    <h2>Overview</h2>
+                    <p>Here's what's happening with your team.</p>
+                </div>
+
+                <div class="stats-container">
+
+                    <div class="stat-card">
+                        <p>Total Employees</p>
+                        <h2 id="totalEmployees">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Departments</p>
+                        <h2 id="totalDepartments">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Average Salary</p>
+                        <h2 id="averageSalary">₹0</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Employee Management -->
+            <section class="employee-section" id="employees">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Employee Management</h2>
+                        <p>View and manage your employees.</p>
+                    </div>
+
+                    <button class="btn btn-primary" id="addEmployeeBtn">
+                        + Add Employee
+                    </button>
+                </div>
+
+
+                <!-- Search -->
+                <div class="table-controls">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search employees..."
+                    >
+
+                </div>
+
+
+                <!-- Employee Table -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Department</th>
+                                <th>Role</th>
+                                <th>Salary</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="employeeTableBody">
+
+                            <tr>
+                                <td colspan="6">
+                                    No employees found.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Add / Edit Employee Modal -->
+    <div class="modal" id="employeeModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Employee</h2>
+                <button type="button" id="closeModalBtn">&times;</button>
+            </div>
+
+            <form id="employeeForm">
+
+                <input type="hidden" id="employeeId">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input type="text" id="department" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Job Role</label>
+                    <input type="text" id="role" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="salary">Salary (₹)</label>
+                    <input type="number" id="salary" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="joinDate">Joining Date</label>
+                    <input type="date" id="joinDate" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary"
+                        id="cancelBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        Save Employee
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript Files -->
+    <script src="js/api.js"></script>
+    <script src="js/employees.js"></script>
+
+</body>
+
+</html>
